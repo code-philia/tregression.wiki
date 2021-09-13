@@ -6,3 +6,6 @@ The TRegression project relies on Microbat project to collect execution traces o
 4. mutation (microbat)
 5. sav.commons (microbat)
 6. tregression (tregression)
+
+After downloading the relevant projects, we can now import it into Eclipse. For Eclipse, we are using the ```Eclipse IDE for Eclipse Committers```. This version contains the required tools for running both microbat and tregression properly.
+
