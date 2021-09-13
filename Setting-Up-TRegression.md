@@ -9,3 +9,5 @@ The TRegression project relies on Microbat project to collect execution traces o
 
 After downloading the relevant projects, we can now import it into Eclipse. For Eclipse, we are using the ```Eclipse IDE for Eclipse Committers```. This version contains the required tools for running both microbat and tregression properly.
 
+# Setting up
+To set up the project properly, we will go in order of the dependencies. We will first import in microbat as a Git Repository. This can be done under ```File > Import... > Git > Projects from Git > Existing local repository > microbat```. We can then import all the projects under microbat as they are all relevant to our project. 
