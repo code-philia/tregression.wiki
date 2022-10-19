@@ -29,3 +29,5 @@ To perform the mutation functionality, please follow the steps:
    <p align="center">
    <img src="https://github.com/llmhyy/tregression/blob/auto-feedback/images/single.png" width="400"/>
    </p>
+
+5. The order of the mutated node will be printed on the console.
