@@ -64,3 +64,7 @@ Tregression can now debug based on belief propagation technique. For more inform
       <img src="https://github.com/llmhyy/tregression/blob/auto-feedback/images/feedback.png" width="400"/>
       </p>
 8. Repeat the step 7 until the root cause is found. Or, after giving 20 feedbacks, the program will stop and claim that root cause cannot be found. Plase note the it takes time to wait for belief propagation to converge.
+
+## Reference
+1. Xu, Zhaogui, et al. "Debugging with intelligence via probabilistic inference." Proceedings of the 40th International Conference on Software Engineering. 2018.
+2. Implementation for Belief Propagation [link](https://github.com/krashkov/Belief-Propagation.git)
