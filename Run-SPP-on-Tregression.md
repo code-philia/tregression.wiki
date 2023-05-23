@@ -52,4 +52,5 @@ You can also click the `IO` button to check which variables you selected and cli
 Sometimes, SPP can lead you to the root cause even it locate the root cause wrongly, because the real root cause may lie on the pathway to the wrongly proposed root cause.
 
 5. When trying another bug sample, please terminate `Tregression` and run it again.
+
 Since SPP is still in development, if you encounter any bug or engineer problem, please submit an issue.
