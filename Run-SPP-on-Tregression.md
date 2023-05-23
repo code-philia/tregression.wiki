@@ -6,6 +6,7 @@ git clone https://github.com/llmhyy/microbat.git
 cd microbat
 git checkout stepwiseProp
 ```
+Remember to update the `instrumentator.jar` by following the instruction in `Microbat`
 
 2. Clone the Tregression and go to branch `stepwiseProp`:
 ```
@@ -13,37 +14,9 @@ git clone https://github.com/llmhyy/tregression.git
 cd tregression
 git checkout stepwiseProp
 ```
+3. Set up and run `Tregression` following the readme file
 
-3. It is recommended to test the SPP on mutation dataset. You may get 40 sample of mutated projects here:
-```
-git clone https://github.com/ykwongaq/mutation_samples.git
-```
-
-To enable java mutation framework, please copy the folder `tregression/java-mutation-framework` to `%USERPROFILE%\lib\resources`
-
-After than, please modify `java_home` argument to the path to `JAVA 8` in %USERPROFILE%\lib\resources\java-mutation-framework\microbatConfig.json file
-
-4. Set up `Tregression` following the readme file
-
-5. Run `Tregression` as Eclipse Application
-
-6. Go to Windows -> Preferences -> Tregression(Defecj4j)
-
-![image](https://user-images.githubusercontent.com/54923229/233006688-ea19ff97-4235-4adb-bb85-01e1b2503818.png)
-
-Set `Repository Path` to the path that you clone the mutation dataset
-
-Set `Project Name` to `math_70`
-
-Check `Use Test Case ID`, it is because the mutation dataset use id to identify each mutation
-
-Set `Test Case ID` to the target bug id, eg `1`. If you are using the mutation dataset above, you can set id from `1` to `40` as the mutation dataset only contain 40 samples
-
-Note that if you want to debug other project, you need to change the configuration based on the readme file accordingly
-
-7. After setting up the configuration, click this red cross button to load the mutation projection in `Tregression`
-
-![image](https://user-images.githubusercontent.com/54923229/233008677-82d6c05c-99e3-48cc-a7dd-5d419ba6e0c6.png)
+4. Load Defects4j project into `Tregression` following the readme file.
 
 ### Running SPP
 
@@ -57,6 +30,10 @@ To specify which variables are the `Outputs`, please go to `Step Property` view,
 
 ![image](https://user-images.githubusercontent.com/54923229/233014809-70bfa4a3-81a5-470d-aaa7-048cdcbe7a47.png)
 
+If the step is on the wrong branch, You should specify it by clicking the `control` button and then click the `Output` button without selecting any variables.
+
+![image](https://github.com/llmhyy/tregression/assets/54923229/9bf52357-b089-4773-ab76-fa8d081bae8e)
+
 You can also click the `IO` button to check which variables you selected and click `clear` button to erase all the variables that you select
 
 2. After selecting the `Inputs` and `Output`, you may click the `stepwise propagation` button to start the SPP process
@@ -65,4 +42,13 @@ You can also click the `IO` button to check which variables you selected and cli
 
 3. Recommended path will be printed on console, you may follow the action to interact with `Tregression` util you find the root cause. 
 
+4 Here are some recommended bug sample from Defects4j Lang to test SPP:
+* Lang 22: It demonstrates a standard usage of SPP
+* Lang 61: It shows that SPP tends to give WRONG_PATH recommendation
+* Lang 44: It demonstrates SPP able to handle omission bug
+* Lang 45: It show a special case that SPP may fail because the Inputs and Outputs are ambiguous
+* Lang 7 & 40: It shows some very simple example of debugging, which just require one or two feedbacks.
 
+Sometimes, SPP can lead you to the root cause even it locate the root cause wrongly, because the real root cause may lie on the pathway to the wrongly proposed root cause.
+
+Since SPP is still in development, if you encounter any bug or engineer problem, please submit an issue.
