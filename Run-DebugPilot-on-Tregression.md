@@ -55,6 +55,11 @@ Check if the server is running successfully:
 
 ![image](https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3)
 
+Another thing is to set up the vm environment in `Run Configuration` -> `Eclipse Application` -> `Arguments` -> `VM Arguments`:
+Please add the following argument: `-Duser.dir=<path to microbat>`, where the path should be `microbat\microbat`
+
+![image](https://github.com/llmhyy/tregression/assets/54923229/c07b57a1-6cc6-4155-89e8-87ed1cbd7c76)
+
 3. Generate the trace by following regular `Tregression` process
 
 4. Select the output of the program:
