@@ -45,6 +45,12 @@ Please ignore this part if you are not using **SPP_CF**.
 
 Since we need to reply on PAC to perform dimension reduction, which is implemented by python, we need to start a python server for that. Please install the the package using anaconda `conda env create -f <path to environment.yml>`. The environment yaml file is located at `microbat\microbat\Python_Server\environment.yml`
 
+Also we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
+
+If the link above does not work, you may download the model from https://fasttext.cc/docs/en/pretrained-vectors.html and select for `English bin+text`
+
+![image](https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463)
+
 Then start the server python executing the following commend:
 ```
 cd microbat\microbat\Python_Server
@@ -59,8 +65,6 @@ Another thing is to set up the vm environment in `Run Configuration` -> `Eclipse
 Please add the following argument: `-Duser.dir=<path to microbat>`, where the path should be `microbat\microbat`
 
 ![image](https://github.com/llmhyy/tregression/assets/54923229/c07b57a1-6cc6-4155-89e8-87ed1cbd7c76)
-
-Since we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
 
 3. Generate the trace by following regular `Tregression` process
 
