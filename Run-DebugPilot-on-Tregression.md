@@ -88,3 +88,12 @@ Please add the following argument: `-Duser.dir=<path to microbat>`, where the pa
 7. Please follow the path to check is the feedback accurate. If an inaccurate feedback is given, you can give the ground truth feedback. Debugpilot will assume the target step is the first wrong prediction, such that every step before the target step will be considered as accurate.
 
 8. Continue the process until the root cause is found
+
+### Recommended Bug
+
+Here are some recommended bug sample from Defects4j Lang to test SPP:
+* Lang 22: It demonstrates a standard usage of SPP
+* Lang 61: It shows that SPP tends to give WRONG_PATH recommendation
+* Lang 44: It demonstrates SPP able to handle omission bug
+* Lang 45: It show a special case that SPP may fail because the Inputs and Outputs are ambiguous
+* Lang 7 & 40: It shows some very simple example of debugging, which just require one or two feedbacks.
