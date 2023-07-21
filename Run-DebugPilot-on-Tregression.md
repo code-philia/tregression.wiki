@@ -60,6 +60,8 @@ Please add the following argument: `-Duser.dir=<path to microbat>`, where the pa
 
 ![image](https://github.com/llmhyy/tregression/assets/54923229/c07b57a1-6cc6-4155-89e8-87ed1cbd7c76)
 
+Since we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
+
 3. Generate the trace by following regular `Tregression` process
 
 4. Select the output of the program:
