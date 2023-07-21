@@ -37,6 +37,7 @@ Path Finding Method:
 * **RANDOM**: Construct random path. If use RANDOM, probability propagation is not needed so that it can be set to None
 * **Greedy**: Construct path based on greedy strategy
 * **Dijkstra**: Construct path based on dijkstra algorithm
+* **DijkstraExp**: Combination of greedy and dijkstra which give the most reasonable path 
 
 
 #### Python server
