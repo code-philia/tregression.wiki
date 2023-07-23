@@ -44,29 +44,6 @@ Path Finding Method:
 * **Dijkstra**: Construct path based on dijkstra algorithm
 * **DijkstraExp**: Combination of greedy and dijkstra which give the most reasonable path 
 
-
-#### Python server
-
-Please ignore this part if you are not using **SPP_CF**.
-
-Since we need to reply on PAC to perform dimension reduction, which is implemented by python, we need to start a python server for that. Please install the the package using anaconda `conda env create -f <path to environment.yml>`. The environment yaml file is located at `microbat\microbat\Python_Server\environment.yml`
-
-Also we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
-
-If the link above does not work, you may download the model from https://fasttext.cc/docs/en/pretrained-vectors.html and select for `English bin+text`
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463)
-
-Then start the server python executing the following commend:
-```
-cd microbat\microbat\Python_Server
-python SimModelServer.py
-```
-
-Check if the server is running successfully:
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3)
-
 Another thing is to set up the vm environment in `Run Configuration` -> `Eclipse Application` -> `Arguments` -> `VM Arguments`:
 Please add the following argument: `-Duser.dir=<path to microbat>`, where the path should be `microbat\microbat`
 
@@ -103,3 +80,25 @@ Here are some recommended bug sample from Defects4j Lang to test SPP:
 * Lang 44: It demonstrates SPP able to handle omission bug
 * Lang 45: It show a special case that SPP may fail because the Inputs and Outputs are ambiguous
 * Lang 7 & 40: It shows some very simple example of debugging, which just require one or two feedbacks.
+
+#### Python server
+
+Please ignore this part if you are not using **SPP_CF**.
+
+Since we need to reply on PAC to perform dimension reduction, which is implemented by python, we need to start a python server for that. Please install the the package using anaconda `conda env create -f <path to environment.yml>`. The environment yaml file is located at `microbat\microbat\Python_Server\environment.yml`
+
+Also we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
+
+If the link above does not work, you may download the model from https://fasttext.cc/docs/en/pretrained-vectors.html and select for `English bin+text`
+
+![image](https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463)
+
+Then start the server python executing the following commend:
+```
+cd microbat\microbat\Python_Server
+python SimModelServer.py
+```
+
+Check if the server is running successfully:
+
+![image](https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3)
