@@ -83,7 +83,7 @@ Here are some recommended bug sample from Defects4j Lang to test SPP:
 
 #### Python server
 
-Please ignore this part if you are not using **SPP_CF**.
+Please ignore this part if you are not going to set up your own server.
 
 Since we need to reply on PAC to perform dimension reduction, which is implemented by python, we need to start a python server for that. Please install the the package using anaconda `conda env create -f <path to environment.yml>`. The environment yaml file is located at `microbat\microbat\Python_Server\environment.yml`
 
