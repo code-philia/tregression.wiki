@@ -14,8 +14,11 @@ git clone https://github.com/llmhyy/tregression.git
 cd tregression
 git checkout stepwiseProp
 ```
+
+//TODO Xujun, leave a link for Tregression project.
 3. Set up and run `Tregression` following the readme file
 
+//TODO Xujun, leave a link for Tregression project.
 4. Load Defects4j project into `Tregression` following the readme file.
 
 ### Setup Debug Pilot
