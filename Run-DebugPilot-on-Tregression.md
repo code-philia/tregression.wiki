@@ -1,104 +1,201 @@
-SPP based on computational cost is now available on `Tregression`. You can also test the SPP on mutation dataset.
+## Step 1 : Set up `Microbat`
 
-1. Clone the `Microbat` and go to branch `stepwiseProp`:
+Clone the `Microbat` and go to branch `stepwiseProp`:
 ```
 git clone https://github.com/llmhyy/microbat.git
 cd microbat
 git checkout stepwiseProp
 ```
-Remember to update the `instrumentator.jar` by following the instruction in `Microbat`
+Set up `Microbat` following the instruction in [Microbat](https://github.com/llmhyy/microbat)
 
-2. Clone the Tregression and go to branch `stepwiseProp`:
+## Step 2 : Set up `Tregression`
+
+Clone the Tregression and go to branch `stepwiseProp`:
 ```
 git clone https://github.com/llmhyy/tregression.git
 cd tregression
 git checkout stepwiseProp
 ```
 
-//TODO Xujun, leave a link for Tregression project.
+Set up `Tregression` by following the instruction in [Tregression](https://github.com/llmhyy/tregression)
 
-3. Set up and run `Tregression` following the readme file
+You may use your own `Java` project or you can download the `Defects4j` dataset. 
 
-//TODO Xujun, leave a link for Tregression project.
+## Step 3 : Set up User Directory
 
-4. Load Defects4j project into `Tregression` following the readme file.
+Before running `Tregression` as Eclipse Plugin, please set up the user directory for VM runner.
 
-### Setup Debug Pilot
+In `Run Configuration` -> `Eclipse Application` -> `Arguments` -> `VM Arguments`, please add the following argument: 
 
-1. First, set up the probability propagation method and path finding method in Window -> Preference -> Debug Pilot Setting
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/775644d6-9bb2-4063-b7fe-dfb7cfa60b1d)
-
-Probability Propagation Methods:
-* **None**: Do not propagate probability
-* **ProfInfer**: Factor graph to propagate probability
-* **SPP_RANDOM**: Step-wise probability propagation with random factor
-* **SPP_COST**: Step-wise probability propagation with factor calculated based on computational cost
-* **SPP_CF**: Step-wise probability propagation with factor calculated based on computational cost and user feedback (It is recommended)
-* **SPP_RL**: Step-wise probability propagation with factor calculated based on machine learning model (Developing)
-* **SPP_RL_TRAIN**: Step-wise probability propagation in training mode (for developer only)
-
-Path Finding Method:
-* **RANDOM**: Construct random path. If use RANDOM, probability propagation is not needed so that it can be set to None
-* **Greedy**: Construct path based on greedy strategy
-* **Dijkstra**: Construct path based on dijkstra algorithm
-* **DijkstraExp**: Combination of greedy and dijkstra which give the most reasonable path 
-
-Another thing is to set up the vm environment in `Run Configuration` -> `Eclipse Application` -> `Arguments` -> `VM Arguments`:
-Please add the following argument: `-Duser.dir=<path to microbat>`, where the path should be `microbat\microbat`
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/c07b57a1-6cc6-4155-89e8-87ed1cbd7c76)
-
-3. Generate the trace by following regular `Tregression` process
-
-4. Select the output of the program:
-* If the output is a wrong, then check the output variable and click the output button
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/062414d2-26ef-4d64-9885-2418ab1d7172)
-
-* If the last node is already in the wrong branch, then please select control button and then click the output button
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/d1c8f048-284a-46dc-8c0b-22da0dec0414)
-
-5. Click the debug pilot button on tool bar to construct a path
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/9d5d33c3-5b26-409d-b741-9d8f82ec3dfd)
-
-6. In the path view, you can observer the suggested path.
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/3152d8ad-df47-47a6-979c-b14a9dfec62c)
-
-7. Please follow the path to check is the feedback accurate. If an inaccurate feedback is given, you can give the ground truth feedback. Debugpilot will assume the target step is the first wrong prediction, such that every step before the target step will be considered as accurate.
-
-8. Continue the process until the root cause is found
-
-### Recommended Bug
-
-Here are some recommended bug sample from Defects4j Lang to test SPP:
-* Lang 22: It demonstrates a standard usage of SPP
-* Lang 61: It shows that SPP tends to give WRONG_PATH recommendation
-* Lang 44: It demonstrates SPP able to handle omission bug
-* Lang 45: It show a special case that SPP may fail because the Inputs and Outputs are ambiguous
-* Lang 7 & 40: It shows some very simple example of debugging, which just require one or two feedbacks.
-
-#### Python server
-
-Please ignore this part if you are not going to set up your own server.
-
-Since we need to reply on PAC to perform dimension reduction, which is implemented by python, we need to start a python server for that. Please install the the package using anaconda `conda env create -f <path to environment.yml>`. The environment yaml file is located at `microbat\microbat\Python_Server\environment.yml`
-
-Also we will extract word embedding, please download the word dataset file from https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip and place the `.bin` file into folder `microbat\microbat\Python_Server\fasttext`
-
-If the link above does not work, you may download the model from https://fasttext.cc/docs/en/pretrained-vectors.html and select for `English bin+text`
-
-![image](https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463)
-
-Then start the server python executing the following commend:
 ```
-cd microbat\microbat\Python_Server
+-Duser.dir=<path to microbat>`
+```
+
+`<path to microbat>` should be the absolute path of `git\microbat\microbat`
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/c07b57a1-6cc6-4155-89e8-87ed1cbd7c76"  width="600" >
+</p>
+
+Then you can run `Tregression` as Eclipse Application
+
+## Step 4 : `DebugPilot` Configuration
+
+Configuration of `DebugPilot` can be found in `Window` -> `Preference` -> `Debug Pilot Setting`
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/1d1443f2-d998-4438-ba06-53530b6fd3cd"  width="600" >
+</p>
+
+### Probability Propagation Method
+
+Determine how the probability of correctness is propagated
+| Probability Propagation Method| Description |
+|:------------: |:--------------|
+| None | Do not perform probability propagation |
+| SPP_RANDOM| Step-wise probability propagation with random factor |
+| SPP_COST | Step-wise probability propagation with factor based on computational cost |
+| **SPP_CF (Default)**| Step-wise probability propagation with factor based on computational cost and user feedback|
+
+### Path Finding Method
+
+Determine how the suggested path is constructed
+| Path Finding Method | Description |
+|:------------: |:--------------|
+| RANDOM | Construct random path. If use `RANDOM`, probability propagation is not needed so that it can be set to `None` |
+| Greedy | Construct path based on greedy strategy |
+| Dijkstra| Construct path based on dijkstra algorithm |
+| **DijkstraExp (Default)**| Combination of greedy and dijkstra which give the most reasonable path |
+
+### Root Cause Locator
+
+Determine how to locate the root cause
+
+| Root Cause Locator | Description |
+|:------------: |:--------------|
+| PROBINFER| Used when `ProbInfer` is selected in probability propagation method |
+| SPP | Used when `SPP` series are selected in probability propagation method |
+
+## Step 5 : Run `DebugPilot`
+
+### Step 5.1 : Output Selection
+
+Generate the trace by following regular `Tregression` process
+
+Select the output of the program, which is assumed to be wrong:
+
+| Situation | Selection |
+|:------------: |:--------------|
+| <img src="https://github.com/llmhyy/tregression/assets/54923229/062414d2-26ef-4d64-9885-2418ab1d7172"  width="300" > | If a wrong variable is found, then check the output variable and then click the Outputs button to indicate the selected variables are wrong |
+| <img src="https://github.com/llmhyy/tregression/assets/54923229/d1c8f048-284a-46dc-8c0b-22da0dec0414"  width="300" > | If the last step is already in a wrong branch, you may click the control button and then click the output button to indicate that the step is in wrong branch |
+
+### Step 5.2 : Construct Path
+After selecting the outputs, you may click the debug pilot button on tool bar to construct a path
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/9d5d33c3-5b26-409d-b741-9d8f82ec3dfd"  width="600" >
+</p>
+
+In the path view, you can observer the suggested path.
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/3152d8ad-df47-47a6-979c-b14a9dfec62c"  width="600" >
+</p>
+
+### Step 5.3 : Give Feedback
+
+Please follow the path to check is the feedback accurate. If an inaccurate feedback is given, you can give the ground truth feedback. 
+
+`Debugpilot` will assume the step user giving feedback is the first wrong prediction, such that every step before the target step will be considered as accurate.
+
+Please give the feedback in `Step Property View` and then click the `Feedback` button to submit the feedback:
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/ac40d2e5-2f0e-424c-b2fc-9ad14aec8463"  width="600" >
+</p>
+
+Continue the process until the root cause is found
+
+## Recommended Bug
+
+Here are some recommended bug sample from `Defects4j` Lang to test `DebugPilot`:
+* Lang 22
+* Lang 61
+* Lang 44
+* Lang 45
+* Lang 7 
+* Lang 40
+
+## Python server
+
+When using `SPP_CF` in probability propagation method, `DebugPilot` connect to a server for calculating the probability, if the network connection is not available, you may consider set up your own server by following steps.
+
+### Step 1 : Set up python environment
+
+First install `Anaconda` from [Anaconda](https://www.anaconda.com/)
+
+Then create conda environment that contain all the required packages:
+```
+cd git\microbat\microbat\resources\Python_Server
+conda env create -f environment.yaml
+conda activate debugpilot
+```
+
+### Step 2 : Server Configuration
+
+In Eclipse, go to the `DebugPilot` Preference Page:
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/0d9a5ec4-b952-40e1-945a-b681afdd11cc"  width="600" >
+</p>
+
+Check the `Use Local Server` Button, and the set up the `Server Host` and `Server Port`
+
+For example, you may set `Server Host` to `127.0.0.4` and `Server Port` to `8084`
+
+Then click `Apply` to save the configuration
+
+---
+
+Please navigate to `git\microbat\microbat\resources\Python_Server\servers\configs\sim_server_config.yaml`
+
+Change the parameter for `server.host` and `server.port` to the one you set and keep other remain the same 
+```
+server.host: "127.0.0.4"
+server.port: 8084
+server.verbose: False
+
+encoder.pca_path: "..\\pca\\model.joblib"
+encoder.work_embedding_path: "..\\fasttext\\wiki.en.bin"
+
+step_sim_threshold: 0.7
+var_sim_threshold: 0.8
+```
+
+### Step 3: Donwload Word Embedding Model
+
+Please download the `fasttext` model using the download link [download](https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip)
+
+Place the downloaded `wiki.en.bin` and `wiki.en.vec` to `git\microbat\microbat\resources\Python_Server\fasttext` folder
+
+**Note**: Size of these files are around 15GB, so it may takes some time to download
+
+If the above download link does not work, you may also download it from official [official webpage](https://fasttext.cc/docs/en/pretrained-vectors.html) and search for `English bin+text`:
+
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463"  width="600" >
+</p>
+
+### Step 4 : Run Server
+
+To run the server, please use the following commend
+```
+conda activate debugpilot
+cd git\microbat\microbat\resources\Python_Server\servers
 python SimModelServer.py
-```
+``` 
 
-Check if the server is running successfully:
+If the server is successfully running, you may see the log like this:
 
-![image](https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3)
+<p align="left">
+  <img src="https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3"  width="600" >
+</p>
