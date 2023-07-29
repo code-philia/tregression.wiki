@@ -127,7 +127,9 @@ Here are some recommended bug sample from `Defects4j` Lang to test `DebugPilot`:
 
 ## Python server
 
-When using `SPP_CF` in probability propagation method, `DebugPilot` connect to a server for calculating the probability, if the network connection is not available, you may consider set up your own server by following steps.
+When using `SPP_CF` in probability propagation method, `DebugPilot` connect to a server for calculating the probability. If the network connection is not available, you may consider set up your own server by following the below steps.
+
+Please ignore this section if your network is stable
 
 ### Step 1 : Set up python environment
 
