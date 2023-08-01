@@ -173,7 +173,7 @@ step_sim_threshold: 0.7
 var_sim_threshold: 0.8
 ```
 
-### Step 3: Donwload Word Embedding Model
+### Step 3: Download Word Embedding Model
 
 Please download the `fasttext` model using the download link [download](https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip)
 
