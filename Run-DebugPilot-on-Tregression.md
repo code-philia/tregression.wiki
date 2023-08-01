@@ -55,7 +55,8 @@ Determine how the probability of correctness is propagated
 | None | Do not perform probability propagation |
 | SPP_RANDOM| Step-wise probability propagation with random factor |
 | SPP_COST | Step-wise probability propagation with factor based on computational cost |
-| **SPP_CF (Default)**| Step-wise probability propagation with factor based on computational cost and user feedback|
+| **SPP_CF (Default)** \*| Step-wise probability propagation with factor based on computational cost and user feedback|
+* SPP_CF is using a socket python server to handle the probability propagation part. Please make sure that you have a stable network connection. If the network connection is not avaliable, please refer to [Python Server](#python-server) to setup a local server.
 
 ### Path Finding Method
 
@@ -125,7 +126,7 @@ Here are some recommended bug sample from `Defects4j` Lang to test `DebugPilot`:
 * Lang 7 
 * Lang 40
 
-## Python server
+## Python Server
 
 When using `SPP_CF` in probability propagation method, `DebugPilot` connect to a server for calculating the probability. If the network connection is not available, you may consider set up your own server by following the below steps.
 
@@ -134,6 +135,10 @@ Please ignore this section if your network is stable
 ### Step 1 : Set up python environment
 
 First install `Anaconda` from [Anaconda](https://www.anaconda.com/)
+
+**Window**: It is recommended to use `cmd` or `anaconda prompt` for anaconda
+
+Please find approperate tool to execute anaconda command if you are using other platform
 
 Then create conda environment that contain all the required packages:
 ```
