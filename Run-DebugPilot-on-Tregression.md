@@ -28,7 +28,7 @@ Before running `Tregression` as Eclipse Plugin, please set up the user directory
 In `Run Configuration` -> `Eclipse Application` -> `Arguments` -> `VM Arguments`, please add the following argument: 
 
 ```
--Duser.dir=<path to microbat>`
+-Duser.dir=<path to microbat>
 ```
 
 `<path to microbat>` should be the absolute path of `git\microbat\microbat`
