@@ -56,7 +56,6 @@ Determine how the probability of correctness is propagated
 | SPP_RANDOM| Step-wise probability propagation with random factor |
 | SPP_COST | Step-wise probability propagation with factor based on computational cost |
 | **SPP_CF (Default)** \*| Step-wise probability propagation with factor based on computational cost and user feedback|
-* SPP_CF is using a socket python server to handle the probability propagation part. Please make sure that you have a stable network connection. If the network connection is not avaliable, please refer to [Python Server](#python-server) to setup a local server.
 
 ### Path Finding Method
 
@@ -125,84 +124,3 @@ Here are some recommended bug sample from `Defects4j` Lang to test `DebugPilot`:
 * Lang 45
 * Lang 7 
 * Lang 40
-
-## Python Server
-
-When using `SPP_CF` in probability propagation method, `DebugPilot` connect to a server for calculating the probability. If the network connection is not available, you may consider set up your own server by following the below steps.
-
-Please ignore this section if your network is stable
-
-### Step 1 : Set up python environment
-
-First install `Anaconda` from [Anaconda](https://www.anaconda.com/)
-
-**Window**: It is recommended to use `cmd` or `anaconda prompt` for anaconda
-
-Please find approperate tool to execute anaconda command if you are using other platform
-
-Then create conda environment that contain all the required packages:
-```
-cd git\microbat\microbat\resources\Python_Server
-conda env create -f environment.yaml
-conda activate debugpilot
-```
-
-### Step 2 : Server Configuration
-
-In Eclipse, go to the `DebugPilot` Preference Page:
-
-<p align="left">
-  <img src="https://github.com/llmhyy/tregression/assets/54923229/0d9a5ec4-b952-40e1-945a-b681afdd11cc"  width="600" >
-</p>
-
-Check the `Use Local Server` Button, and the set up the `Server Host` and `Server Port`
-
-For example, you may set `Server Host` to `127.0.0.4` and `Server Port` to `8084`
-
-Then click `Apply` to save the configuration
-
----
-
-Please navigate to `git\microbat\microbat\resources\Python_Server\servers\configs\sim_server_config.yaml`
-
-Change the parameter for `server.host` and `server.port` to the one you set and keep other remain the same 
-```
-server.host: "127.0.0.4"
-server.port: 8084
-server.verbose: False
-
-encoder.pca_path: "..\\pca\\model.joblib"
-encoder.work_embedding_path: "..\\fasttext\\wiki.en.bin"
-
-step_sim_threshold: 0.7
-var_sim_threshold: 0.8
-```
-
-### Step 3: Download Word Embedding Model
-
-Please download the `fasttext` model using the download link [download](https://dl.fbaipublicfiles.com/fasttext/vectors-wiki/wiki.en.zip)
-
-Place the downloaded `wiki.en.bin` and `wiki.en.vec` to `git\microbat\microbat\resources\Python_Server\fasttext` folder
-
-**Note**: Size of these files are around 15GB, so it may takes some time to download
-
-If the above download link does not work, you may also download it from official [official webpage](https://fasttext.cc/docs/en/pretrained-vectors.html) and search for `English bin+text`:
-
-<p align="left">
-  <img src="https://github.com/llmhyy/tregression/assets/54923229/7a4f640d-625e-4ede-b08c-530ca9709463"  width="600" >
-</p>
-
-### Step 4 : Run Server
-
-To run the server, please use the following commend
-```
-conda activate debugpilot
-cd git\microbat\microbat\resources\Python_Server\servers
-python SimModelServer.py
-``` 
-
-If the server is successfully running, you may see the log like this:
-
-<p align="left">
-  <img src="https://github.com/llmhyy/tregression/assets/54923229/3b64f77e-72cb-4cc5-b83c-5c85682ddab3"  width="600" >
-</p>
